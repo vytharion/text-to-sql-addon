@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =========================================
+         Form view: nhap cau hoi tieng Viet
+         ========================================= -->
+    <record id="view_text_to_sql_wizard_form" model="ir.ui.view">
+        <field name="name">m.text_to_sql.wizard.form</field>
+        <field name="model">m.text_to_sql.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Truy van tieng Viet">
+                <sheet>
+                    <group>
+                        <field name="input_text"
+                               placeholder="vd: don hang thang nay tong tien lon hon 1 trieu"
+                               nolabel="1"/>
+                    </group>
+                    <group string="Phan tich" invisible="not rationale">
+                        <field name="rationale" nolabel="1" readonly="1"/>
+                        <field name="rendered_sql" nolabel="1" readonly="1"
+                               widget="ace" options="{'mode': 'sql'}"/>
+                        <field name="sql_params" readonly="1"/>
+                        <field name="result_count" readonly="1"/>
+                        <field name="last_log_id" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_run" type="object"
+                            string="Chay truy van"
+                            class="btn-primary"/>
+                    <button name="action_preview" type="object"
+                            string="Xem truoc (khong chay ORM)"
+                            class="btn-secondary"/>
+                    <button special="cancel" string="Dong"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================================
+         Action mo wizard
+         ========================================= -->
+    <record id="action_text_to_sql_wizard" model="ir.actions.act_window">
+        <field name="name">Truy van tieng Viet</field>
+        <field name="res_model">m.text_to_sql.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- =========================================
+         List view cho QueryLog
+         ========================================= -->
+    <record id="view_text_to_sql_query_log_list" model="ir.ui.view">
+        <field name="name">m.text_to_sql.query_log.list</field>
+        <field name="model">m.text_to_sql.query_log</field>
+        <field name="arch" type="xml">
+            <list string="Lich su truy van" default_order="create_date desc">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="name"/>
+                <field name="entity"/>
+                <field name="result_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_text_to_sql_query_log_form" model="ir.ui.view">
+        <field name="name">m.text_to_sql.query_log.form</field>
+        <field name="model">m.text_to_sql.query_log</field>
+        <field name="arch" type="xml">
+            <form string="Truy van da chay">
+                <sheet>
+                    <group>
+                        <field name="input_text" readonly="1"/>
+                        <field name="entity" readonly="1"/>
+                        <field name="user_id" readonly="1"/>
+                        <field name="result_count" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Domain">
+                            <field name="domain_text" readonly="1"
+                                   widget="ace" options="{'mode': 'python'}"/>
+                        </page>
+                        <page string="SQL render">
+                            <field name="rendered_sql" readonly="1"
+                                   widget="ace" options="{'mode': 'sql'}"/>
+                            <field name="sql_params" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_text_to_sql_query_log" model="ir.actions.act_window">
+        <field name="name">Lich su truy van</field>
+        <field name="res_model">m.text_to_sql.query_log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- =========================================
+         Menu structure: Tools > Text to SQL > ...
+         ========================================= -->
+    <menuitem id="menu_text_to_sql_root"
+              name="Text to SQL"
+              parent="base.menu_custom"
+              sequence="50"/>
+
+    <menuitem id="menu_text_to_sql_wizard"
+              name="Truy van tieng Viet"
+              parent="menu_text_to_sql_root"
+              action="action_text_to_sql_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_text_to_sql_query_log"
+              name="Lich su truy van"
+              parent="menu_text_to_sql_root"
+              action="action_text_to_sql_query_log"
+              sequence="20"/>
+
+</odoo>

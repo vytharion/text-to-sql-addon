@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_text_to_sql_query_log_user,access_text_to_sql_query_log_user,model_m_text_to_sql_query_log,base.group_user,1,1,1,0
+access_text_to_sql_wizard_user,access_text_to_sql_wizard_user,model_m_text_to_sql_wizard,base.group_user,1,1,1,1

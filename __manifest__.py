@@ -30,6 +30,7 @@ Output:
     'depends': ['base', 'sale', 'account'],
     'data': [
         'security/ir.model.access.csv',
+        'views/wizard_view.xml',
     ],
     'installable': True,
     'application': False,
