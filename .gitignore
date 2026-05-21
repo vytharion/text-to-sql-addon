@@ -1,0 +1,27 @@
+# Secrets — NEVER COMMIT
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+service-account*.json
+# macOS clutter
+.DS_Store
+
+# Python / Odoo addon artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Odoo runtime
+*.log
+odoo.conf
+filestore/
+sessions/
